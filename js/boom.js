@@ -1,0 +1,29 @@
+// The fridge. It rumbles, bursts open, throws its jelly about the house, then breathes it all back in and slams shut.
+import * as THREE from 'three';
+const { abs, min, max, hypot, sin, cos, exp, random } = Math, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+export function makeBoom(J, shapes, hues, small) {
+  const kinds = shapes.map(([geo, n]) => { n = Math.round(n * (small ? .62 : 1)); const mesh = J.hook(new THREE.InstancedMesh(geo, J.jellyM, n)); mesh.layers.set(2); mesh.frustumCulled = false; mesh.visible = false; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); Object.assign(mesh.userData, { still: 1, h: 1, sq: 0, bx: 0, bz: 0, tw: 0, ph: 0, soft: 1, wave: new THREE.Vector4(0, 0, 0, 0), tint: new THREE.Vector4(0, 0, 0, 0), lit: 0 }); J.scene.add(mesh); return { mesh, n }; });
+  const c = new THREE.Color(), all = []; let hue = 0; kinds.forEach((k, s) => { for (let i = 0; i < k.n; i++) { k.mesh.setColorAt(i, c.set(hues[hue++ % hues.length])); all.push({ k, i, s, p: new THREE.Vector3(), v: new THREE.Vector3(), q: new THREE.Quaternion(), w: new THREE.Vector3(), from: new THREE.Vector3(), r: 0, e: 0, f: 0, ax: new THREE.Vector3(0, 1, 0), grow: 0, state: 0 }); } });
+  const M = new THREE.Matrix4(), M2 = new THREE.Matrix4(), a = new THREE.Vector3(), b = new THREE.Vector3(), q = new THREE.Quaternion(), qi = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), side = new THREE.Vector3(); let t = -1;
+  const api = {
+    get on() { return t >= 0; }, get n() { return all.length; }, all,
+    // mouth: the middle of the open fridge. dir: the way it faces
+    fire(mouth, dir) { t = 0; side.set(dir.z, 0, -dir.x); all.forEach((o, j) => { const drop = o.s === 3, sp = drop ? 5 + random() * 8 : 2.6 + random() * 7.4, an = (random() - .5) * 2.5; o.p.copy(mouth).addScaledVector(side, (random() - .5) * .7).addScaledVector(dir, random() * .3); o.p.y += (random() - .5) * 1.3; o.v.set(0, 0, 0).addScaledVector(dir, cos(an) * sp).addScaledVector(side, sin(an) * sp); o.v.y = 2 + random() * (drop ? 8 : 7); o.r = drop ? .025 + random() * .045 : o.s === 2 ? .44 + random() * .30 : .13 + random() * random() * .30; o.w.set(random() - .5, random() - .5, random() - .5).multiplyScalar(16); o.q.random(); o.e = -.3; o.f = 6; o.grow = .15; o.state = 1; o.wait = 4.6 + j / all.length * 1.5; }); kinds.forEach(k => k.mesh.visible = true); },
+    // floor(x, z) gives the height underfoot; boxes are the furniture; hit(box, speed, o) and thud(speed) tell the house about it
+    step(dt, { floor, boxes, mouth, body, pool, hit, thud }) {
+      if (t < 0) return false; t += dt; let left = 0; const h = min(dt, .04) / 2;
+      for (const o of all) { if (!o.state) continue; left++; o.grow += (1 - o.grow) * min(1, dt * 12); const R = o.s === 2 ? o.r * .42 : o.r;
+        if (o.state === 1) { for (let n = 0; n < 2; n++) { o.v.y -= 10.5 * h; o.v.multiplyScalar(exp(-h * .25)); const y0 = o.p.y; o.p.addScaledVector(o.v, h); const bump = (nx, ny, nz, dep, keep) => { o.p.x += nx * dep; o.p.y += ny * dep; o.p.z += nz * dep; const rv = o.v.x * nx + o.v.y * ny + o.v.z * nz; if (rv < 0) { const k = -rv * (1 + keep); o.v.x += nx * k; o.v.y += ny * k; o.v.z += nz * k; if (rv < -.8) { o.ax.set(nx, ny, nz); o.f -= min(9, -rv * 2.2); if (rv < -2) thud(-rv); } if (ny > .5) { o.v.x *= .80; o.v.z *= .80; o.w.multiplyScalar(.6); o.w.x += o.v.z / R * .5; o.w.z -= o.v.x / R * .5; } return -rv; } return 0; };
+          const g = floor(o.p.x, o.p.z); if (o.p.y - R < g) { if (g - y0 > .35 && g - (o.p.y - R) > .35) { const gx = floor(o.p.x - o.v.x * h * 2, o.p.z), side1 = gx < g - .3; if (side1) { o.p.x -= o.v.x * h * 2; o.v.x *= -.5; } else { o.p.z -= o.v.z * h * 2; o.v.z *= -.5; } } else bump(0, 1, 0, g - (o.p.y - R), .52); }
+          for (const x of boxes) { if (o.p.x < x.x0 - R || o.p.x > x.x1 + R || o.p.z < x.z0 - R || o.p.z > x.z1 + R || o.p.y < x.y0 - R || o.p.y > x.y1 + R) continue; const d = [o.p.x - x.x0 + R, x.x1 + R - o.p.x, o.p.z - x.z0 + R, x.z1 + R - o.p.z, x.y1 + R - o.p.y]; let m = 4; for (let i = 0; i < 4; i++) if (d[i] < d[m]) m = i; const s = bump(m === 0 ? -1 : m === 1 ? 1 : 0, m === 4 ? 1 : 0, m === 2 ? -1 : m === 3 ? 1 : 0, min(d[m], .12), .5); if (s > 1.2) hit(x, s, o); }
+          a.set(o.p.x - body.x, o.p.y - body.y, o.p.z - body.z); const l = a.length() + 1e-4; if (l < body.r + R) { a.multiplyScalar(1 / l); const s = bump(a.x, a.y, a.z, (body.r + R - l) * .8, .7); if (s > 1.5) hit(null, s, o); } }
+          if (pool(o.p, R, o)) { o.state = 0; }
+          if (o.s === 3 && (t > .9 + o.r * 12)) o.state = 0; if (o.s !== 3 && t > o.wait) { o.state = 2; o.from.copy(o.p); o.t0 = t; o.dur = .45 + o.p.distanceTo(mouth) * .035; }
+        } else { const u = min(1, (t - o.t0) / o.dur), k = u * u * (3 - 2 * u); b.copy(o.from).lerp(mouth, k); b.y += sin(u * Math.PI) * (1.1 + o.r * 2); a.subVectors(b, o.p); o.p.copy(b); o.w.set(9, 5, 7); o.grow = 1 - u * u * u * u * .92; if (a.lengthSq() > 1e-6) o.ax.copy(a).normalize(); o.e += (.38 - o.e) * min(1, dt * 9); if (u >= 1) { o.state = 0; hit(-1, 0, o); } }
+        if (o.state !== 2) { o.f += (-o.e * 210 - o.f * 7) * dt; o.e = clamp(o.e + o.f * dt, -.42, .45); } const w = o.w.length(); if (w > .05) { q.setFromAxisAngle(a.copy(o.w).multiplyScalar(1 / w), w * dt); o.q.premultiply(q); if (o.state === 1 && abs(o.v.y) < .6) o.w.multiplyScalar(exp(-dt * 3)); } }
+      for (const o of all) { const s = o.state ? o.r * o.grow : 1e-5, e = o.e, w = 1 - e * .5; q.setFromUnitVectors(UP, o.ax); qi.copy(q).invert(); M.makeRotationFromQuaternion(q).scale(a.set(w, 1 + e, w)).multiply(M2.makeRotationFromQuaternion(qi)).multiply(M2.makeRotationFromQuaternion(o.q)).scale(a.setScalar(s)); M.setPosition(o.p.x, o.p.y, o.p.z); o.k.mesh.setMatrixAt(o.i, M); } for (const k of kinds) k.mesh.instanceMatrix.needsUpdate = true;
+      if (!left) { t = -1; for (const k of kinds) k.mesh.visible = false; return false; } return true;
+    }
+  }; return api;
+}

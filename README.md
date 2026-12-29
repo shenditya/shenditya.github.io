@@ -8,8 +8,9 @@ A portfolio as an isometric house where everything is clear jelly. Static files,
 - `js/jelly.js`: the jelly renderer (thickness, refraction, coloured shadows, day and night).
 - `js/physics.js`: items pushing each other, and the balloon pool (`POOL` is its size, `MAX` and `START` the number of balloons).
 - `js/gizmo.js`: the X, Y and Z arrows on a picked-up item.
+- `js/boom.js`: what happens when you tap the fridge.
 - `js/main.js`: wobble, scrolling between rooms, touch, the beat.
 - `js/sound.js`: drums, guitar and wobbles, all synthesised.
 - `vendor/`: three.js r170 (MIT). `fonts/`: Bagel Fat One and Instrument Sans (OFL).
 
-Visitors can hide the text, turn the house, orbit and zoom it, move things in X, Y and Z or stack them within a room, and send Shendy to any room by tapping it or carrying him. Their layout, cap and found secrets are kept in their own browser only (`localStorage`). The three secrets are in `js/main.js`, under "three secrets".
+Visitors can hide the text, turn the house, orbit and zoom it, move things in X, Y and Z or stack them within a room, and send Shendy to any room by tapping it or carrying him. Their layout, cap and found secrets are kept in their own browser only (`localStorage`). The four secrets are in `js/main.js`, under "four secrets".
