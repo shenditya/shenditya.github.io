@@ -1,104 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-<title>Shendy's World — Portfolio</title>
-<link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
-<link href="world.css" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shendy's World</title>
+<meta name="claude:search" content="Shendy's World, the portfolio of Shendy Aditya S., a software builder who specialises in mobile. A playable 3D longboard ride down a Javanese coast road, by day or by night: pick a stop on the route map or ride past roadside boards for each shipped app, the toolkit and contact links. Also opens as a plain page to read.">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<meta name="description" content="Shendy Aditya S. builds software end to end, with mobile as the specialty and iOS most of all. Ride down the coast road past six shipped apps.">
+<style>
+@font-face{font-family:Overpass;src:url(fonts/overpass-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+/* scene text is cream on the picture; panels and the reading page follow day or night */
+:root{color-scheme:light;--cream:#fff3df;--sun:#ffc24a;--paper:#fff7ec;--ink:#2b1620;--soft:#6d5058;--rule:#ecd9c2;--key:#8f2f3a;--chip:#fbe6c8;--shade:42 18 24;--edge:max(20px,3vw);--pad:max(20px,3.4vh)}
+:root[data-sky=night]{color-scheme:dark;--paper:#0f1626;--ink:#f4eadb;--soft:#a9b0c4;--rule:#26304a;--key:#ffc24a;--chip:#1c2740;--shade:5 9 22}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden}
+body{background:rgb(var(--shade));color:var(--cream);font:500 17px/1.5 Overpass,"Highway Gothic",-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}button:disabled{cursor:default}a{color:inherit}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}canvas:focus-visible{outline:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body id="page-top">
+<body data-mode="browse">
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity .9s}.ready #c{opacity:1}.ready.cut #c{opacity:.2;transition:none}
+#dawn{position:fixed;inset:0;background:linear-gradient(#3d6c93,#c99a86 38%,#ffb765 56%,#6b3a35 57%,#2a1218)}[data-sky=night] #dawn{background:linear-gradient(#050a1a,#14233c 50%,#26405c 56%,#0a1222 57%,#04070f)}
+#tint{position:fixed;inset:0;pointer-events:none;transition:opacity .6s;background:radial-gradient(62% 74% at 0 100%,rgb(var(--shade)/.86),rgb(var(--shade)/.56) 46%,rgb(var(--shade)/0)),radial-gradient(40% 36% at 0 0,rgb(var(--shade)/.55),rgb(var(--shade)/0)),linear-gradient(270deg,rgb(var(--shade)/.50),rgb(var(--shade)/0) 30%)}[data-mode=ride] #tint{opacity:.42}
+.over{position:fixed;transition:opacity .35s,visibility .35s;text-shadow:0 1px 16px rgb(var(--shade)/.7),0 0 2px rgb(var(--shade)/.5)}
+#top{left:var(--edge);top:var(--pad)}#top h1{font-size:clamp(24px,3.7vh,38px);font-weight:850;letter-spacing:-.035em;line-height:1}#top p{margin-top:.35em;font-size:clamp(14px,1.8vh,18px)}
+#bar{right:calc(var(--edge) - 12px);top:calc(var(--pad) - 12px);display:flex;gap:2px;font-size:16px;font-weight:650;z-index:3}#bar button{height:44px;padding:3px 12px 0;border-radius:8px;text-shadow:inherit}#bar button:hover{color:var(--sun)}#sky{display:flex;align-items:center;gap:7px}#sky svg{width:20px;height:20px;margin-top:-3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#road{left:var(--edge);bottom:calc(var(--pad) + 8px);max-width:min(47vw,820px)}
+#name{margin-left:-.04em;font-size:clamp(54px,12.4vh,132px);font-weight:900;letter-spacing:-.05em;line-height:.88;max-width:min(39vw,7.4em)}#say{margin-top:2vh;font-size:clamp(18px,2.7vh,28px);font-weight:600;line-height:1.28;letter-spacing:-.012em;text-wrap:pretty;max-width:30em}#sub{margin-top:.9vh;font-size:clamp(15px,1.9vh,19px)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:3vh}.big{height:54px;padding:4px 26px 0;border-radius:9px;font-size:20px;font-weight:800;letter-spacing:-.015em;text-shadow:none;background:var(--sun);color:#2b1620;transition:background .15s}.big:hover{background:#ffd685}.big:disabled{opacity:.75}.big.two{background:rgb(255 243 223/.16);color:var(--cream);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.big.two:hover{background:rgb(255 243 223/.28)}
+#by{right:var(--edge);bottom:var(--pad);font-size:15px;font-weight:600;z-index:2}#by a{font-weight:750;text-underline-offset:.2em;text-decoration-thickness:1px;display:inline-block;padding:10px 0;margin:-10px 0}#by a:hover{color:var(--sun)}[data-mode=ride] #by{opacity:0;visibility:hidden}
+.step{width:54px;height:54px;border-radius:9px;display:grid;place-items:center}.step svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.step:hover{color:var(--sun)}.step:disabled{opacity:.3;color:inherit}
+</style>
+<div id="dawn"></div><canvas id="c" tabindex="-1" aria-label="A longboard ride down a coast road"></canvas><div id="tint"></div>
+<header id="top" class="over"><h1>Shendy’s World</h1><p>Software builder, mobile specialist</p></header>
+<nav id="bar" class="over" aria-label="Settings"><button id="toread" type="button">Read as a page</button><button id="sky" type="button" aria-label="Day or night" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="moon" d=""/></svg><span id="skyt">Day</span></button><button id="snd" type="button" aria-pressed="true"><span id="sndt">Sound on</span></button></nav>
+<section id="road" class="over" aria-live="polite"><h2 id="name">Shendy Aditya</h2><p id="say">I build software end to end, for clients in Indonesia and beyond. Mobile is my specialty, iOS most of all.</p><p id="sub"></p>
+<div class="go"><button id="ride" class="big" type="button" disabled><span id="ridet">Loading the road</span></button><button id="look" class="big two" type="button"><span id="lookt">About me</span></button><button id="prev" class="step" type="button" aria-label="Previous stop"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" class="step" type="button" aria-label="Next stop"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div></section>
 
-  <!-- Fixed game stage -->
-  <div id="stage">
-    <!-- Pixel-art parallax layers (tiled background images) -->
-    <div class="layer bg" id="layer-sky"></div>   <!-- clouds -->
-    <div class="layer bg" id="layer-far"></div>   <!-- far city skyline -->
-    <div class="layer bg" id="layer-mid"></div>   <!-- near city blocks -->
-    <div class="layer bg" id="layer-fore"></div>  <!-- street shops & food stalls -->
-    <!-- NEAR: content stops, billboards, coins -->
-    <div class="layer" id="layer-near"><div class="layer-inner" id="near-inner"></div></div>
+<p id="by" class="over">Inspired by <a href="https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA" target="_blank" rel="noopener">Low Sun</a> by <a href="https://x.com/brandongalang/status/2135105706399613052" target="_blank" rel="noopener">@brandongalang</a></p>
 
-    <!-- Ground (static band) -->
-    <div id="ground"><div class="road-lines"></div></div>
+<style>
+#map{right:max(48px,5.4vw);top:13vh;height:76vh;width:15.5vh;transition:opacity .35s,visibility .35s,top .8s,right .8s,height .8s,width .8s}
+#map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#map polyline{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.edge{stroke:rgb(var(--shade));stroke-width:13;opacity:.42}.all{stroke:var(--cream);stroke-width:4;opacity:.7}.lit{stroke:var(--sun);stroke-width:7.5}
+#map button{position:absolute;width:44px;height:44px;margin:-22px;display:grid;place-items:center;z-index:1}#map i{width:15px;height:15px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 4px rgb(var(--shade)/.6);transition:transform .2s,background .2s}#map button span{position:absolute;right:42px;white-space:nowrap;font-size:clamp(16px,2.2vh,22px);font-weight:700;letter-spacing:-.02em;opacity:.8;padding-top:3px;text-shadow:0 0 8px rgb(var(--shade)/.9),0 1px 18px rgb(var(--shade)/.9)}#map button:hover span{opacity:1}#map [aria-checked=true] span{opacity:1;color:var(--sun)}#map [aria-checked=true] i{background:var(--sun);transform:scale(1.35)}
+#me{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgb(var(--shade)/.7);opacity:0;z-index:2}
+[data-mode=ride] #map{top:calc(var(--pad) + 58px);height:26vh;width:5.3vh;pointer-events:none}[data-mode=ride] #map button{opacity:0;visibility:hidden}[data-mode=ride] #me{opacity:1}[data-mode=ride] .lit{stroke-width:5}[data-mode=ride] .edge{stroke-width:9}[data-mode=ride] .all{stroke-width:3}
+[data-mode=ride] #road,[data-mode=end] #road,[data-mode=end] #map,[data-mode=ride] #top,[data-mode=ride] #toread{opacity:0;visibility:hidden}
+.hud{opacity:0;visibility:hidden}[data-mode=ride] .hud{opacity:1;visibility:visible}[data-mode=ride] .hud.off{opacity:0;visibility:hidden}
+#speed{left:var(--edge);bottom:var(--pad);display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}#kmh{font-size:clamp(52px,8.4vh,92px);font-weight:900;letter-spacing:-.05em;line-height:.8}#speed small{font-size:clamp(17px,2.4vh,25px);font-weight:700}
+#score{right:var(--edge);bottom:var(--pad);text-align:right;font-variant-numeric:tabular-nums}#pts{display:block;font-size:clamp(30px,4.4vh,50px);font-weight:850;letter-spacing:-.035em;line-height:1}#clock{font-size:clamp(17px,2.2vh,23px);font-weight:650}
+#leave{left:calc(var(--edge) - 12px);top:calc(var(--pad) - 12px);height:44px;padding:3px 12px 0;font-weight:650;font-size:16px}
+#near{left:0;right:0;top:max(70px,13vh);margin:auto;width:fit-content;max-width:88vw;text-align:center}#near b{display:block;font-size:clamp(34px,6.6vh,72px);font-weight:900;letter-spacing:-.045em;line-height:.95}#near span{display:block;margin-top:.5em;font-size:clamp(15px,2.1vh,21px);font-weight:650}#near .big{margin-top:2vh;height:48px;font-size:18px}
+#tip{left:0;right:0;bottom:calc(var(--pad) + 6px);text-align:center;font-weight:600;font-size:17px;pointer-events:none}kbd{font:inherit;font-weight:750;border:1.5px solid rgb(255 243 223/.7);border-radius:6px;padding:3px 8px 0;margin:0 2px}#tip .t{display:none}
+#slide{display:none;left:50%;bottom:var(--pad);width:112px;margin-left:-56px;height:64px;border-radius:14px;background:rgb(255 243 223/.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:800;font-size:19px;padding-top:4px;touch-action:none;user-select:none;-webkit-user-select:none}#slide:active{background:var(--sun);color:#2b1620}
+#end{inset:0;padding:var(--pad) var(--edge) calc(var(--pad) + 8px);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;visibility:hidden;pointer-events:none}[data-mode=end] #end{opacity:1;visibility:visible;transition-delay:.7s}#end>*{pointer-events:auto}#end h2{font-size:clamp(50px,11vh,120px);font-weight:900;letter-spacing:-.05em;line-height:.9;max-width:9em;text-wrap:balance}#end>p{margin-top:1.6vh;font-size:clamp(18px,2.7vh,28px);font-weight:600;line-height:1.3;max-width:26em}
+#sums{display:flex;flex-wrap:wrap;gap:12px clamp(26px,4vw,64px);margin-top:3vh;font-variant-numeric:tabular-nums}#sums b{display:block;font-size:clamp(26px,4.2vh,46px);font-weight:850;letter-spacing:-.03em;line-height:1}#sums span{font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:2.2vh;font-size:clamp(17px,2.2vh,21px);font-weight:700}.links a{padding:9px 0 5px;text-underline-offset:.2em;text-decoration-thickness:2px;text-decoration-color:var(--sun)}
+@media (pointer:coarse),(max-width:760px){#tip .k{display:none}#tip .t{display:inline}#tip{bottom:calc(var(--pad) + 88px)}.hud#slide{display:block}}
+@media (max-width:760px){
+#tint{background:linear-gradient(rgb(var(--shade)/.62),rgb(var(--shade)/0) 24%,rgb(var(--shade)/0) 42%,rgb(var(--shade)/.72) 66%,rgb(var(--shade)/.94))}[data-mode=ride] #tint{opacity:.5}
+#bar{font-size:15px;top:calc(var(--pad) + 46px);right:auto;left:calc(var(--edge) - 10px)}#bar button{padding:3px 10px 0}[data-mode=ride] #bar{top:calc(var(--pad) - 12px);left:auto;right:calc(var(--edge) - 10px)}
+#road{right:var(--edge);max-width:none;bottom:calc(var(--pad) + 26px)}#end{padding-bottom:calc(var(--pad) + 30px)}#by{right:auto;left:var(--edge);bottom:calc(var(--pad) - 8px);font-size:14px}#name{font-size:clamp(44px,14.2vw,84px)}#say{font-size:18px;margin-top:12px}#sub{font-size:15px;margin-top:6px}.go{margin-top:16px;gap:8px;flex-wrap:nowrap}.big{padding:4px 18px 0;font-size:18px;white-space:nowrap}.step{width:44px}#prev{margin-left:auto}
+#map{top:calc(var(--pad) + 6px);height:14.5vh;width:3.8vh;right:30px;pointer-events:none}#map button span{display:none}#map i{width:8px;height:8px;box-shadow:0 0 0 3px rgb(var(--shade)/.6)}.edge{stroke-width:8}.all{stroke-width:2.5}.lit{stroke-width:4.5}
+#kmh{font-size:42px}#speed{gap:5px}#speed small{font-size:15px}#slide{width:104px;margin-left:-46px}#pts{font-size:28px}
+[data-mode=ride] #map{height:20vh;width:3.8vh}#near{top:17vh;left:14px;right:70px;max-width:none}#end h2{font-size:clamp(44px,13vw,80px)}}
+@media (max-height:480px){#say,#sub{display:none}#name{font-size:54px}#road{max-width:60vw}#map{top:17vh;height:70vh}#near{top:12px}#near b{font-size:30px}#near span{display:none}#end>p,#sums{display:none}}
+</style>
+<div id="map" class="over" role="radiogroup" aria-label="Stops along the road"><svg viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><polyline class="edge"/><polyline class="all"/><polyline class="lit"/></svg><div id="me"></div></div>
+<button id="leave" class="over hud" type="button">Leave the ride</button>
+<div id="speed" class="over hud"><span id="kmh">0</span><small>km/h</small></div><div id="score" class="over hud"><span id="pts">0</span><span id="clock">0:00.0</span></div>
+<div id="near" class="over hud off"><b id="ntitle"></b><span id="nsub"></span><button id="nlook" class="big" type="button" tabindex="-1">Look closer</button></div>
+<div id="tip" class="over hud off"><span class="k"><kbd>←</kbd> <kbd>→</kbd> steer &ensp; <kbd>↑</kbd> tuck &ensp; <kbd>space</kbd> slide &ensp; or let go and roll</span><span class="t">Hold left or right to steer, or let go and roll</span></div>
+<button id="slide" class="over hud" type="button">Slide</button>
+<section id="end" class="over" inert><h2>You reached the beach</h2><p>Thanks for riding along. Let’s build something together.</p>
+<div id="sums"><div><b id="e_t"></b><span id="e_tt"></span></div><div><b id="e_c"></b><span id="e_ct"></span></div><div><b id="e_s"></b><span>of slides</span></div></div>
+<div class="links"><a href="https://id.linkedin.com/in/shendyaditya" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/shenditya" target="_blank" rel="noopener">GitHub</a><a href="mailto:mailshendy@gmail.com">mailshendy@gmail.com</a></div>
+<div class="go"><button id="again" class="big" type="button">Ride again</button><button id="back" class="big two" type="button">See every stop</button></div></section>
 
-    <!-- Player character (animated warrior sprite-sheet, 8-frame breathing idle) -->
-    <div id="player" class="idle">
-      <div class="p-shadow"></div>
-      <div class="p-sprite"></div>
-    </div>
-  </div>
+<style>
+.live{position:relative;margin:26px 0 18px;max-width:560px}.live .face{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0}.live canvas{position:absolute;left:0;top:0;width:100%;aspect-ratio:4/3;border-radius:12px;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .3s;-webkit-user-select:none;user-select:none}.live canvas.on{opacity:1}.live canvas:active{cursor:grabbing}.live p{margin:8px 0 0;font-size:.875rem;opacity:.72}
+#scrim{position:fixed;inset:0;z-index:5;background:rgb(var(--shade)/.4);opacity:0;transition:opacity .35s;pointer-events:none}.sheeted #scrim{opacity:1;pointer-events:auto}
+#sheet{position:fixed;z-index:6;right:0;top:0;bottom:0;width:min(640px,100%);background:var(--paper);color:var(--ink);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .38s cubic-bezier(.2,.9,.25,1)}.sheeted #sheet{transform:none}
+#inside{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:36px clamp(22px,5vw,44px) 28px}#foot{display:flex;gap:8px;padding:12px clamp(22px,5vw,44px) max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}#foot button{height:48px;padding:4px 18px 0;border-radius:9px;font-weight:750;background:var(--chip)}#foot #shut{background:var(--key);color:var(--paper);margin-left:auto}
+.card h3{font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.045em;line-height:.93;text-wrap:balance}.card .client{margin-top:12px;font-weight:700;color:var(--key)}.card .desc{margin-top:18px;font-size:19px;line-height:1.48;max-width:34em;text-wrap:pretty}.card .desc+.desc{margin-top:12px}
+.card h4{margin:26px 0 0;font-size:17px;font-weight:750;color:var(--soft)}.card h4+.stack{margin-top:12px}.stack{display:flex;flex-wrap:wrap;align-content:start;gap:8px;margin-top:20px}.stack li{background:var(--chip);padding:7px 14px 3px;border-radius:7px;font-weight:650;font-size:16px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:6px}.shots img{flex:none;height:auto;width:min(100%,440px);scroll-snap-align:start;border-radius:14px;display:block;background:#fff}.shots img:only-child{width:100%}
+.face{width:min(100%,520px);height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-top:26px;display:block}
+.lines a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:15px 0 10px;border-bottom:1px solid var(--rule);font-size:19px;font-weight:750;text-decoration:none}.lines a span{font-weight:500;color:var(--soft);overflow-wrap:anywhere}.lines a:hover{color:var(--key)}.lines{margin-top:18px}
+#read{position:fixed;inset:0;z-index:8;overflow-y:auto;background:var(--paper);color:var(--ink);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}.reading #read{visibility:visible;opacity:1}
+#read .wrap{max-width:1180px;margin:auto;padding:0 var(--edge) 72px}#rtop{background:var(--key);color:var(--paper)}#rtop .wrap{padding-top:28px;padding-bottom:44px}#rtop h2{font-size:clamp(48px,9vw,112px);font-weight:900;letter-spacing:-.05em;line-height:.9;margin-top:34px}#rtop p{margin-top:16px;font-size:clamp(18px,2.2vw,24px);font-weight:600;line-height:1.35;max-width:32em}#readback{height:46px;padding:4px 18px 0;border-radius:9px;background:var(--paper);color:var(--key);font-weight:800}
+#read .card{padding:52px 0;border-bottom:1px solid var(--rule)}#read .card:last-of-type{border:0}@media (min-width:860px){#read .app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;grid-template-rows:auto auto auto 1fr}#read .app>*{grid-column:1}#read .app .shots{grid-column:2;grid-row:1/5;margin:0}}
+.fine+.fine{margin-top:8px}.fine{color:var(--soft);font-size:15px;margin-top:28px}.fine a{color:var(--ink)}.flat #c{display:none}
+</style>
+<div id="scrim"></div>
+<section id="sheet" role="dialog" aria-label="A closer look" hidden><div id="inside" class="card" tabindex="0"></div><div id="foot"><button id="sprev" type="button">Previous</button><button id="snext" type="button">Next</button><button id="shut" type="button">Close</button></div></section>
 
-  <!-- HUD -->
-  <div id="hud">
-    <div class="left">
-      <span class="brand">SHENDY'S WORLD</span>
-    </div>
-    <div class="right">
-      <div class="hud-pill"><span class="coinico"></span><span id="coin-count">00</span></div>
-      <div class="hud-btn" id="sound-btn">🔊 ON</div>
-    </div>
-  </div>
-
-  <!-- Section quick-nav -->
-  <div id="nav-chips"></div>
-
-  <!-- On-screen walk arrows -->
-  <div class="walkbtn" id="walk-left">◀</div>
-  <div class="walkbtn" id="walk-right">▶</div>
-
-  <!-- Progress / journey bar -->
-  <div id="progress-wrap">
-    <div class="track"><div id="progress-bar"></div></div>
-    <div id="progress-marker">🚩</div>
-  </div>
-
-  <!-- Tall scroll track drives the camera -->
-  <div id="scroll-track"></div>
-
-  <!-- Start overlay -->
-  <div id="startcard">
-    <div class="inner">
-      <h1>SHENDY'S<br>WORLD</h1>
-      <p class="sub">A side-scrolling portfolio. Walk through the world to explore my iOS work — collect coins along the way.</p>
-      <div class="keys">
-        <span class="keycap">◀ ▶ ARROWS</span>
-        <span class="keycap">or SCROLL</span>
-        <span class="keycap">SPACE = JUMP</span>
-        <span class="keycap">SHIFT = RUN</span>
-        <span class="keycap">E = ATTACK</span>
-      </div>
-      <button class="startbtn" id="start-btn">▶ START</button>
-    </div>
-  </div>
-
-  <!-- Project modal -->
-  <div id="modal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <h2 id="m-title"></h2>
-          <div class="client" id="m-client"></div>
-        </div>
-        <button class="modal-close" id="m-close">✕ CLOSE</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-shots" id="m-shots"></div>
-        <p class="modal-desc" id="m-desc"></p>
-        <div class="modal-stack" id="m-stack"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tweaks panel (React) -->
-  <div id="tweaks-root"></div>
-
-  <script src="world.js"></script>
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-  <script type="text/babel" src="tweaks-panel.jsx"></script>
-  <script type="text/babel" src="tweaks-app.jsx"></script>
+<main id="read" inert>
+<div id="rtop"><div class="wrap"><button id="readback" type="button">Back to the road</button><h2>Shendy Aditya S.</h2><p>I build software end to end, for clients in Indonesia and beyond. Mobile is my specialty, iOS most of all.</p></div></div>
+<div class="wrap">
+<article class="card" data-stop="about" data-name="Shendy Aditya" data-label="Shendy" data-say="I build software end to end, for clients in Indonesia and beyond. Mobile is my specialty, iOS most of all." data-act="About me"><h3>Nice to meet you</h3><div class="live"><img class="face" src="img/shendy-day.webp" width="720" height="540" alt="Shendy in a maroon cap and sweater, smiling and waving on the coast road"></div><p class="desc">I build whatever a product needs, from the app in your hand to the web, backend and interface design around it.</p><p class="desc">Mobile is where I go deepest, and iOS most of all: clean, maintainable apps that are easy to keep growing.</p><p class="desc">I’ve shipped public-service and enterprise apps used by thousands, from transit payments to national price indices.</p><p class="desc">Away from the screen, I love Justfitted caps. So of course I ride in a cap.</p></article>
+<article class="card" data-stop="skills" data-label="Toolkit" data-name="Toolkit" data-say="Mobile first, and everything a product needs around it." data-act="See the list" data-sign="iOS,Swift,Flutter,UIKit,CoreNFC,Web,Backend,UI/UX,REST,Maps"><h3>What I build with</h3><p class="desc">Mobile first, and everything a product needs around it.</p><h4>Mobile, my specialty</h4><ul class="stack"><li>iOS</li><li>Swift</li><li>UIKit</li><li>RxSwift</li><li>Flutter</li><li>CoreNFC</li><li>MapKit</li><li>Google Maps</li><li>Moya</li><li>MVVM</li><li>MVC</li></ul><h4>Everything around it</h4><ul class="stack"><li>Web</li><li>Backend</li><li>REST APIs</li><li>UI/UX design</li><li>3D for the web</li></ul></article>
+<article class="card app" data-stop="jaklingko" data-label="JakLingko"><h3>JakLingko SuperApp</h3><p class="client">PT. JakLingko Indonesia</p><p class="desc">Integrated public-transport super-app for Jakarta: trip planning, fares and NFC tap-to-pay across modes.</p><ul class="stack"><li>Swift</li><li>RxSwift</li><li>Moya</li><li>CoreNFC</li><li>GoogleMaps</li><li>GooglePlaces</li><li>UIKit</li><li>MVVM</li></ul><div class="shots" tabindex="0"><img src="img/jaklingko1.webp" alt="JakLingko home screen and trip ticket" width="1006" height="1038" loading="lazy"><img src="img/jaklingko2.webp" alt="JakLingko route planner and QR ticket" width="1006" height="1046" loading="lazy"></div></article>
+<article class="card app" data-stop="mcampus"><h3>mCampus</h3><p class="client">PT. Solusi Kampus Indonesia</p><p class="desc">Campus companion app connecting students with schedules, academics and campus services.</p><ul class="stack"><li>Swift</li><li>RxSwift</li><li>Moya</li><li>REST</li><li>UIKit</li><li>MVVM</li></ul><div class="shots" tabindex="0"><img src="img/mcampus1.webp" alt="mCampus home and class schedule" width="992" height="1034" loading="lazy"><img src="img/mcampus2.webp" alt="mCampus grades and payments" width="1002" height="1038" loading="lazy"></div></article>
+<article class="card app" data-stop="safetravel"><h3>Safe Travel</h3><p class="client">Ministry of Foreign Affairs, Indonesia</p><p class="desc">Official travel-safety app for Indonesian citizens abroad: embassy info, alerts and live location help.</p><ul class="stack"><li>Swift</li><li>REST</li><li>UIKit</li><li>MapKit</li><li>MVC</li></ul><div class="shots" tabindex="0"><img src="img/safetravel1.webp" alt="Safe Travel country information and places" width="1004" height="1044" loading="lazy"><img src="img/safetravel2.webp" alt="Safe Travel advisories and fun facts" width="996" height="1040" loading="lazy"><img src="img/safetravel3.webp" alt="Safe Travel points, trip report and emergency call" width="1488" height="1032" loading="lazy"></div></article>
+<article class="card app" data-stop="solo"><h3>Solo Destination</h3><p class="client">Diskominfo Kota Surakarta</p><p class="desc">City tourism guide for Surakarta (Solo): destinations, culture, events and maps for visitors.</p><ul class="stack"><li>Swift</li><li>REST</li><li>UIKit</li><li>MapKit</li><li>MVC</li></ul><div class="shots" tabindex="0"><img src="img/soldes1.webp" alt="Solo Destination home and event calendar" width="994" height="1030" loading="lazy"><img src="img/soldes2.webp" alt="Solo Destination attractions and place page" width="1000" height="1040" loading="lazy"><img src="img/soldes3.webp" alt="Solo Destination food price list" width="500" height="1024" loading="lazy"></div></article>
+<article class="card app" data-stop="jogja"><h3>Jogja Istimewa</h3><p class="client">Pemerintah Daerah Istimewa Yogyakarta</p><p class="desc">Official app of the Yogyakarta Special Region: public services, news and regional information.</p><ul class="stack"><li>Swift</li><li>REST</li><li>UIKit</li><li>MapKit</li><li>MVC</li></ul><div class="shots" tabindex="0"><img src="img/jogjis.webp" alt="Six screens of Jogja Istimewa: home, attractions, food, events and gallery" width="748" height="1014" loading="lazy"></div></article>
+<article class="card app" data-stop="pihps" data-label="PIHPS"><h3>PIHPS Harga Pangan</h3><p class="client">Bank Indonesia (Central Bank)</p><p class="desc">National food-price information system surfacing real-time commodity prices across Indonesian markets.</p><ul class="stack"><li>Swift</li><li>REST</li><li>UIKit</li><li>MVC</li></ul><div class="shots" tabindex="0"><img src="img/pihps.webp" alt="Six screens of PIHPS: commodity prices, detail, menu, fluctuation gauges and chart" width="541" height="633" loading="lazy"></div></article>
+<article class="card" data-stop="contact" data-label="Say hello" data-name="Say hello" data-say="Let’s build something together." data-sub="LinkedIn, GitHub and email" data-act="Get in touch" data-mail="mailshendy@gmail.com"><h3>Let’s build something together</h3><div class="lines"><a href="https://id.linkedin.com/in/shendyaditya" target="_blank" rel="noopener">LinkedIn <span>shendyaditya</span></a><a href="https://github.com/shenditya" target="_blank" rel="noopener">GitHub <span>shenditya</span></a><a href="https://github.com/shendy-justlogin" target="_blank" rel="noopener">GitHub, second account <span>shendy-justlogin</span></a><a href="mailto:mailshendy@gmail.com">Gmail <span>mailshendy@gmail.com</span></a><a href="mailto:shendyaditya@live.com">Live <span>shendyaditya@live.com</span></a></div>
+<p class="fine">Inspired by <a href="https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA" target="_blank" rel="noopener">Low Sun</a> by <a href="https://x.com/brandongalang/status/2135105706399613052" target="_blank" rel="noopener">@brandongalang</a>.</p><p class="fine">Created with Claude. Get a free week of <a href="https://claude.ai/referral/hWl_6z2aig" target="_blank" rel="noopener">Claude Code</a>. © 2026 Shendy Aditya S.</p></article>
+</div></main>
+<noscript><style>#read{visibility:visible;opacity:1}#readback{display:none}</style></noscript>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
