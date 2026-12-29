@@ -14,7 +14,7 @@ export function makeItems(items, B, me) {
   const home = m => { const q = m.userData, h = q.home; return m !== me && q.room === h[0] && abs(q.lx - h[1]) < .04 && abs(q.lz - h[3]) < .04; }, pals = new Set(), key = (a, b) => a.id < b.id ? a.id * 1e5 + b.id : b.id * 1e5 + a.id;
   const over = (o, m) => { const b = box(o), q = m.userData, dx = q.lx - b.x, dz = q.lz - b.z; return abs(dx * b.c - dz * b.n) < b.w && abs(dx * b.n + dz * b.c) < b.d; };
   const shift = (m, x, z) => { const q = m.userData; q.lx += x; q.lz += z; for (const k of q.kids) shift(k, x, z); }, under = (a, m) => { for (let p = m.userData.sup; p; p = p.userData.sup) if (p === a) return true; return false; };
-  const solid = m => { const q = m.userData; return !q.wall && !q.float && !q.gone && !q.fly && !q.out && !(q.act === 'cap' && q.sc === 0) && !q.still; };
+  const solid = m => { const q = m.userData; return !q.held && !q.wall && !q.float && !q.gone && !q.fly && !q.out && !(q.act === 'cap' && q.sc === 0) && !q.still; };
   // anything can carry anything, unless it is far too small for it
   const NOTOP = new Set(['ring', 'duck', 'egg', 'step0', 'step1', 'step2']); for (const m of items) { const q = m.userData; if (!q.top && m !== me && !q.link && !NOTOP.has(q.id)) { q.top = q.y1; q.auto = true; } }
   const area = m => { const f = m.userData.foot, k = m.userData.s0; return m === me ? .26 : (f[1] - f[0]) * (f[3] - f[2]) * k * k; }, bears = (o, m) => o !== m && o !== me && !!o.userData.top && (!o.userData.auto || solid(o)) && area(o) > area(m) * .15;
