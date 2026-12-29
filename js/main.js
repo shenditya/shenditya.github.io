@@ -72,7 +72,7 @@ function start() {
     const u = Math.max((b - a) / (F.x1 - F.x0), (d - c) / (F.y1 - F.y0)); return { u, l: (a + b) / 2 - (F.x0 + F.x1) / 2 * u, t: (c + d) / 2 + (F.y0 + F.y1) / 2 * u }; }
   // what the camera shows at a place on the page, whole numbers being rooms
   const view = at => { const i0 = clamp(Math.floor(at), 0, IDS.length - 1), i1 = Math.min(IDS.length - 1, i0 + 1), a = frame(IDS[i0]), b = i1 === i0 || at === i0 ? a : frame(IDS[i1]), k = at - i0, out = Math.sin(k * Math.PI) * (i0 ? .16 : 0), px = W / 2, py = HH / 2; return { u: Math.exp(mix(Math.log(a.u), Math.log(b.u), k)) * (1 + out), cx: mix(a.l + px * a.u, b.l + px * b.u, k), cy: mix(a.t - py * a.u, b.t - py * b.u, k) }; };
-  let now3 = null; function fit() { W = innerWidth; HH = innerHeight; measure(); const q = Math.min([.75, .9, 1][tier] * Math.min(devicePixelRatio || 1, small ? 1.8 : 1.75), Math.sqrt([1.3e6, 2.0e6, 3.0e6][tier] / (W * HH))); renderer.setPixelRatio(q); renderer.setSize(W, HH, false); J.size(renderer.domElement.width, renderer.domElement.height); U.uFine.value = tier > 0 ? 1 : 0; }
+  let now3 = null; function fit() { W = innerWidth; HH = innerHeight; measure(); const q = Math.min([.75, .9, 1][tier] * Math.min(devicePixelRatio || 1, small ? 1.8 : 1.75), Math.sqrt([1.1e6, 1.6e6, 2.25e6][tier] / (W * HH))); renderer.setPixelRatio(q); renderer.setSize(W, HH, false); J.size(renderer.domElement.width, renderer.domElement.height); U.uFine.value = tier > 0 ? 1 : 0; }
   addEventListener('resize', fit); new ResizeObserver(measure).observe(document.querySelector('main')); fit();
 
   // ---- fingers and mice: a tap pokes, a drag turns the house, press and hold picks a thing up
