@@ -1,90 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
-    <title>Portfolio - Shendy Aditya S</title>
-    <!-- Favicon-->
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-    <!-- Font Awesome icons (free version)-->
-    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-    <!-- Google fonts-->
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet"
-        type="text/css" />
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link href="css/styles.css" rel="stylesheet" />
+<meta charset="utf-8">
+<title>Shendy’s jelly house</title>
+<meta name="claude:search" content="Shendy Aditya's portfolio as an isometric house where everything is made of clear jelly. Visitors scroll through the living room, studio, kitchen, music room, pool and garden, poke and move the furniture, turn the whole house round, play a jelly drum kit and guitar, jump into a pool of jelly balloons, and open six of his shipped mobile apps served like puddings. Interactive 3D dollhouse, with day and night.">
+<meta name="description" content="Shendy Aditya builds software end to end. Mobile is his specialty, iOS most of all. Walk through his jelly house.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--bg:#f7c0c8;--ink:#3b0a26;--soft:#7a3f58;--card:#fff7ec;--rule:#f0d5cf;--key:#d4114a;--on:#fff;--chip:#ffe1df}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#33102c;--ink:#ffeef0;--soft:#d3a5bb;--card:#2a0d29;--rule:#4d2347;--key:#ff5c8a;--on:#2a0d29;--chip:#451a3f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#33102c;--ink:#ffeef0;--soft:#d3a5bb;--card:#2a0d29;--rule:#4d2347;--key:#ff5c8a;--on:#2a0d29;--chip:#451a3f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Instrument,ui-rounded,system-ui,sans-serif;overflow-x:clip;transition:background .4s;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ready #c{opacity:1}.flat #c{display:none}
+h1,h2{font-family:Bagel,ui-rounded,system-ui,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}h1{font-size:clamp(52px,7.2vw,100px);line-height:.92;padding-bottom:.12em}h2{font-size:clamp(34px,3.6vw,46px)}h3{font-size:16px;margin:20px 0 4px}p{margin:14px 0 0;text-wrap:pretty}a{color:inherit}
+button,.btn{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}:focus-visible{outline:3px solid var(--key);outline-offset:3px;border-radius:12px}
+header{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));pointer-events:none}header>*{pointer-events:auto}
+#logo{font:400 21px/1 Bagel,system-ui;text-decoration:none;padding:12px 0}.tools{display:flex;gap:6px}.tools button{min-height:44px;padding:0 14px;border-radius:22px;background:var(--card);font-weight:600;font-size:15px}
+nav{position:fixed;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:28px;background:var(--ink);color:var(--bg);max-width:calc(100vw - 16px)}nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:23px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}nav a[aria-current]{background:var(--key);color:var(--on)}
+main{position:relative;z-index:2;pointer-events:none}section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:86px max(24px,3.4vw) 96px}
+.card,.hero{pointer-events:auto}.hero{width:min(100%,30vw + 90px);max-width:440px;pointer-events:none}.hero>*{pointer-events:auto}.hero p{font-size:19px;line-height:1.42}.hero .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;margin-top:22px;border-radius:26px;background:var(--key);color:var(--on);font-weight:700}
+.card{width:min(440px,40vw);padding:30px 30px 28px;border-radius:30px;background:var(--card)}.where{margin:0 0 8px;font-weight:600;color:var(--key)}.soft{color:var(--soft)}
+ul{list-style:none;margin:16px -12px -10px;padding:0}li button,.links a{display:grid;width:100%;text-align:left;padding:10px 12px;border-radius:16px;text-decoration:none;min-height:44px}li button:hover,.links a:hover{background:var(--chip)}li span,.links span{font-size:15px;color:var(--soft);overflow-wrap:anywhere}li b,.links b{font-weight:700}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}.pads button{min-height:58px;border-radius:18px;background:var(--chip);font-weight:600;font-size:15px;line-height:1.15;display:grid;place-content:center;justify-items:center;touch-action:manipulation}.pads button:active{background:var(--key);color:var(--on)}kbd{font:500 13px/1.3 Instrument,system-ui;opacity:.65}.wide{grid-column:1/-1}.two{grid-template-columns:1fr 1fr}.pads .go{grid-column:1/-1;background:var(--key);color:var(--on);font-weight:700}@media(pointer:coarse){kbd{display:none}}
+.caps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cap{width:44px;height:44px;border-radius:22px;background:var(--c);border:4px solid var(--card);box-shadow:0 0 0 2px var(--rule)}.cap[aria-pressed=true]{box-shadow:0 0 0 3px var(--key)}
+.links{margin:16px -12px -10px}footer{margin-top:22px;font-size:15px;color:var(--soft)}
+#turn{position:fixed;z-index:3;right:max(18px,env(safe-area-inset-right));top:calc(max(14px,env(safe-area-inset-top)) + 54px);display:grid;justify-items:end;gap:6px}#turn button{min-width:44px;min-height:44px;border-radius:22px;background:var(--card);display:grid;place-items:center;font-weight:600;font-size:15px}#tidy{padding:0 14px}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+.card{position:relative}.hide{position:absolute;right:14px;top:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:22px;color:var(--soft)}.hide:hover{background:var(--chip)}.card,.hero{transition:opacity .25s,transform .25s,visibility .25s}.bare .card,.bare .hero{opacity:0;visibility:hidden;transform:translateY(16px)}.flat #turn,.flat #text,.flat .hide{display:none}
+#tip{position:fixed;z-index:3;left:0;top:0;padding:6px 12px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;pointer-events:none;white-space:nowrap}[hidden]{display:none!important}
+dialog{width:min(760px,calc(100vw - 24px));max-height:min(88dvh,860px);padding:0;border:0;border-radius:30px;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:rgb(40 6 28/.55)}#appin{padding:32px 32px 8px}.who{margin-top:8px;font-weight:600;color:var(--key)}.tech b{display:block;font-size:15px}.tech{color:var(--soft)}.shots{display:flex;gap:12px;margin:20px -32px 0;padding:0 32px 8px;overflow-x:auto}.shots img{flex:none;width:auto;height:min(56vh,430px);max-width:none;border-radius:18px}.bar{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:14px 32px 20px;background:var(--card)}.bar button{min-height:48px;padding:0 22px;border-radius:24px;background:var(--chip);font-weight:700}.bar #shut{background:var(--key);color:var(--on)}
+#apps{display:none}
+@media(max-width:859px){.pads.two{grid-template-columns:repeat(3,1fr);margin-top:12px}.pads.two .go{grid-column:auto}.pads.two button{min-height:52px}section{align-items:flex-end;padding:0 10px 86px}.hero{width:100%;max-width:none;padding:0 10px 4px}.hero p{font-size:17px;margin-top:10px;max-width:34em}.hero .btn{margin-top:14px;min-height:48px}h1{font-size:clamp(46px,14vw,76px)}.card{width:100%;max-width:560px;margin:54svh auto 0;padding:24px 22px 22px;border-radius:26px}nav{gap:0}nav a{padding:0 clamp(5px,1.95vw,15px);font-size:14px}#appin{padding:26px 20px 8px}.shots{margin-inline:-20px;padding-inline:20px}.shots img{height:min(50vh,360px)}.bar{padding:12px 20px 16px}.tools{gap:4px}.tools button{padding:0 11px;font-size:14px}#turn{right:10px}header{padding-inline:14px 10px}}
+.flat section{min-height:0;padding-block:110px 40px}.flat .card{margin-top:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<noscript><style>#apps{display:block;position:relative;z-index:2;padding:0 24px 120px}.card{margin-top:0!important}</style></noscript>
 </head>
-
-<body id="page-top">
-    <!-- Masthead-->
-    <header class="masthead bg-primary text-white text-center">
-        <div class="container d-flex align-items-center flex-column">
-             <!-- BG Animated Circle-->
-         <ul id="circles" class="circles"></ul>
-            <!-- Masthead Avatar Image-->
-            <!-- <img class="masthead-avatar mb-5" src="assets/img/portfolio/avatar.png" alt="..." /> -->
-            <div id="f1_container">
-                <div id="f1_card">
-                  <div class="front face">
-                    <img class="masthead-avatar mb-5" src="assets/img/portfolio/avatar.png">
-                  </div>
-                  <img class="masthead-avatar mb-5" src="assets/img/Man.gif">
-                </div>
-                </div>
-
-            <!-- Masthead Heading-->
-            <h1 class="masthead-heading text-uppercase mb-0">Shendy Aditya S.</h1>
-            <!-- Icon Divider-->
-            <div class="divider-custom divider-light">
-                <div class="divider-custom-line"></div>
-                <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                <div class="divider-custom-line"></div>
-            </div>
-            <!-- Masthead Subheading-->
-            <p class="masthead-subheading font-weight-light mb-0">Mobile Apps Developer</p>
-        </div>
-    </header>
-    <!-- Portfolio Section-->
-    <section class="page-section portfolio" id="portfolio">
-        <div class="container">
-            <!-- Portfolio Section Heading-->
-            <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0">Portfolio</h2>
-            <!-- Icon Divider-->
-            <div class="divider-custom">
-                <div class="divider-custom-line"></div>
-                <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                <div class="divider-custom-line"></div>
-            </div>
-            <!-- Portfolio Grid Items-->
-            <div class="row justify-content-center">
-                <!-- Portfolio Items Container -->
-                <div id="portfolioContainer" class="row">
-                    <!-- Portfolio Items will be dynamically generated here -->
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Copyright Section-->
-    <div class="copyright py-4 text-center text-white">
-        <div class="container"> <small id="copyright"></small></div>
-    </div>
-    <!-- Portfolio Modals-->
-    <!-- Portfolio Modals Container -->
-    <div id="portfolioModalsContainer">
-        <!-- Portfolio Modals will be dynamically generated here -->
-    </div>
-    <!-- Bootstrap core JS-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Core theme JS-->
-    <script src="js/scripts.js"></script>
-    <script src="js/portfolio.js"></script>
-    <script>
-        document.getElementById("copyright").textContent = `Copyright © Shendy Aditya S. 2023`;
-    </script>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><a id="logo" href="#home">Shendy</a><div class="tools"><button id="text" type="button" aria-pressed="false">Hide text</button><button id="snd" type="button" aria-pressed="true">Sound on</button><button id="sun" type="button">Day</button></div></header>
+<main>
+<section id="home"><div class="hero"><h1>Shendy Aditya</h1><p>I build software end to end, for clients in Indonesia and beyond. Mobile is my specialty, iOS most of all.</p><p>It’s all jelly. Tap a room to send me there, hold a thing to move it anywhere, drag to look around, and pinch or scroll to zoom.</p><button class="btn" type="button" data-go="living">Come in</button></div></section>
+<section id="living"><div class="card"><button class="hide" type="button" aria-label="Hide this text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="where">Living room</p><h2>Nice to meet you</h2><p>I build whatever a product needs, from the app in your hand to the web, backend and interface design around it.</p><p>Mobile is where I go deepest, and iOS most of all: clean, maintainable apps that are easy to keep growing.</p><p>I’ve shipped public-service and enterprise apps used by thousands, from transit payments to national price indices.</p></div></section>
+<section id="studio"><div class="card"><button class="hide" type="button" aria-label="Hide this text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="where">Studio</p><h2>What I build with</h2><h3>Mobile, my specialty</h3><p style="margin:0">iOS, Swift, UIKit, RxSwift, Flutter, CoreNFC, MapKit, Google Maps, Moya, MVVM and MVC</p><h3>Everything around it</h3><p style="margin:0">Web, backend, REST APIs, UI/UX design and 3D for the web</p><p class="soft">The cubes on the floor are the short version.</p></div></section>
+<section id="kitchen"><div class="card"><button class="hide" type="button" aria-label="Hide this text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="where">Kitchen</p><h2>Six apps and tons more, ready to serve</h2><ul><li><button type="button" data-app="jaklingko"><b>JakLingko SuperApp</b><span>PT. JakLingko Indonesia</span></button></li><li><button type="button" data-app="mcampus"><b>mCampus</b><span>PT. Solusi Kampus Indonesia</span></button></li><li><button type="button" data-app="safetravel"><b>Safe Travel</b><span>Ministry of Foreign Affairs, Indonesia</span></button></li><li><button type="button" data-app="solo"><b>Solo Destination</b><span>Diskominfo Kota Surakarta</span></button></li><li><button type="button" data-app="jogja"><b>Jogja Istimewa</b><span>Pemerintah Daerah Istimewa Yogyakarta</span></button></li><li><button type="button" data-app="pihps"><b>PIHPS Harga Pangan</b><span>Bank Indonesia (Central Bank)</span></button></li></ul></div></section>
+<section id="music"><div class="card"><button class="hide" type="button" aria-label="Hide this text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="where">Music room</p><h2>I play drums and guitar</h2><p>Hit the kit, strum the guitar, or let the amp start a beat.</p><div class="pads"><button type="button" data-hit="kick">Kick<kbd>A</kbd></button><button type="button" data-hit="snare">Snare<kbd>S</kbd></button><button type="button" data-hit="hat">Hi-hat<kbd>D</kbd></button><button type="button" data-hit="tom1">High tom<kbd>F</kbd></button><button type="button" data-hit="tom2">Mid tom<kbd>G</kbd></button><button type="button" data-hit="tom3">Floor tom<kbd>H</kbd></button><button type="button" data-hit="crash">Crash<kbd>J</kbd></button><button type="button" data-hit="guitar">Guitar<kbd>K</kbd></button><button type="button" class="wide" data-hit="beat" aria-pressed="false">Play a beat</button></div><h3>I also love Justfitted caps</h3><p style="margin:0">Take one off the shelf and I’ll wear it.</p><div class="caps"><button type="button" class="cap" data-cap="0" aria-pressed="true" aria-label="Maroon cap" style="--c:#b3122f"></button><button type="button" class="cap" data-cap="1" aria-pressed="false" aria-label="Royal blue cap" style="--c:#1d5fd6"></button><button type="button" class="cap" data-cap="2" aria-pressed="false" aria-label="Black cap" style="--c:#16161d"></button><button type="button" class="cap" data-cap="3" aria-pressed="false" aria-label="Green cap" style="--c:#1f9d55"></button><button type="button" class="cap" data-cap="4" aria-pressed="false" aria-label="Orange cap" style="--c:#ff8a1c"></button><button type="button" class="cap" data-cap="5" aria-pressed="false" aria-label="Purple cap" style="--c:#7a35e0"></button><button type="button" class="cap" id="gold" data-cap="6" aria-pressed="false" aria-label="Golden cap" style="--c:#ffc400" hidden></button></div></div></section>
+<section id="pool"><div class="card"><button class="hide" type="button" aria-label="Hide this text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="where">Pool</p><h2>Full of jelly balloons</h2><p>Send me off the diving board, tap a balloon to pop it, or press and hold to pull the whole swarm to your finger.</p><div class="pads two"><button type="button" class="go" data-pool="jump">Jump in</button><button type="button" data-pool="waves">Waves</button><button type="button" data-pool="more">Add more</button></div></div></section>
+<section id="garden"><div class="card"><button class="hide" type="button" aria-label="Hide this text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="where">Garden</p><h2>Let’s build something together</h2><div class="links"><a href="mailto:mailshendy@gmail.com"><b>Email</b><span>mailshendy@gmail.com</span></a><a href="mailto:shendyaditya@live.com"><b>Other email</b><span>shendyaditya@live.com</span></a><a href="https://id.linkedin.com/in/shendyaditya" target="_blank" rel="noopener"><b>LinkedIn</b><span>shendyaditya</span></a><a href="https://github.com/shenditya" target="_blank" rel="noopener"><b>GitHub</b><span>shenditya</span></a></div><footer><span id="secrets">There are three secrets hidden in this house.</span><br>© 2026 Shendy Aditya S.</footer></div></section>
+</main>
+<nav aria-label="Rooms"><a href="#living">Living</a><a href="#studio">Studio</a><a href="#kitchen">Kitchen</a><a href="#music">Music</a><a href="#pool">Pool</a><a href="#garden">Garden</a></nav>
+<div id="turn"><button id="left" type="button" aria-label="Turn the house left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a8 8 0 1 1-1 5M5 4v5h5"/></svg></button><button id="right" type="button" aria-label="Turn the house right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9a8 8 0 1 0 1 5M19 4v5h-5"/></svg></button><button id="tidy" type="button" hidden>Tidy up</button></div>
+<div id="tip" aria-hidden="true" hidden></div>
+<dialog id="app" aria-label="App details"><div id="appin"></div><div class="bar"><button id="nextapp" type="button">Next app</button><button id="shut" type="button" autofocus>Close</button></div></dialog>
+<div id="apps"><article id="app-jaklingko"><h2>JakLingko SuperApp</h2><p class="who">PT. JakLingko Indonesia</p><p>Integrated public-transport super-app for Jakarta: trip planning, fares and NFC tap-to-pay across modes.</p><p class="tech"><b>Built with</b> Swift, RxSwift, Moya, CoreNFC, GoogleMaps, GooglePlaces, UIKit, MVVM</p><div class="shots" tabindex="0"><img src="img/jaklingko1.webp" alt="JakLingko home screen and trip ticket" width="1006" height="1038" loading="lazy"><img src="img/jaklingko2.webp" alt="JakLingko route planner and QR ticket" width="1006" height="1046" loading="lazy"></div></article><article id="app-mcampus"><h2>mCampus</h2><p class="who">PT. Solusi Kampus Indonesia</p><p>Campus companion app connecting students with schedules, academics and campus services.</p><p class="tech"><b>Built with</b> Swift, RxSwift, Moya, REST, UIKit, MVVM</p><div class="shots" tabindex="0"><img src="img/mcampus1.webp" alt="mCampus home and class schedule" width="992" height="1034" loading="lazy"><img src="img/mcampus2.webp" alt="mCampus grades and payments" width="1002" height="1038" loading="lazy"></div></article><article id="app-safetravel"><h2>Safe Travel</h2><p class="who">Ministry of Foreign Affairs, Indonesia</p><p>Official travel-safety app for Indonesian citizens abroad: embassy info, alerts and live location help.</p><p class="tech"><b>Built with</b> Swift, REST, UIKit, MapKit, MVC</p><div class="shots" tabindex="0"><img src="img/safetravel1.webp" alt="Safe Travel country information and places" width="1004" height="1044" loading="lazy"><img src="img/safetravel2.webp" alt="Safe Travel advisories and fun facts" width="996" height="1040" loading="lazy"><img src="img/safetravel3.webp" alt="Safe Travel points, trip report and emergency call" width="1488" height="1032" loading="lazy"></div></article><article id="app-solo"><h2>Solo Destination</h2><p class="who">Diskominfo Kota Surakarta</p><p>City tourism guide for Surakarta (Solo): destinations, culture, events and maps for visitors.</p><p class="tech"><b>Built with</b> Swift, REST, UIKit, MapKit, MVC</p><div class="shots" tabindex="0"><img src="img/soldes1.webp" alt="Solo Destination home and event calendar" width="994" height="1030" loading="lazy"><img src="img/soldes2.webp" alt="Solo Destination attractions and place page" width="1000" height="1040" loading="lazy"><img src="img/soldes3.webp" alt="Solo Destination food price list" width="500" height="1024" loading="lazy"></div></article><article id="app-jogja"><h2>Jogja Istimewa</h2><p class="who">Pemerintah Daerah Istimewa Yogyakarta</p><p>Official app of the Yogyakarta Special Region: public services, news and regional information.</p><p class="tech"><b>Built with</b> Swift, REST, UIKit, MapKit, MVC</p><div class="shots" tabindex="0"><img src="img/jogjis.webp" alt="Six screens of Jogja Istimewa: home, attractions, food, events and gallery" width="748" height="1014" loading="lazy"></div></article><article id="app-pihps"><h2>PIHPS Harga Pangan</h2><p class="who">Bank Indonesia (Central Bank)</p><p>National food-price information system surfacing real-time commodity prices across Indonesian markets.</p><p class="tech"><b>Built with</b> Swift, REST, UIKit, MVC</p><div class="shots" tabindex="0"><img src="img/pihps.webp" alt="Six screens of PIHPS: commodity prices, detail, menu, fluctuation gauges and chart" width="541" height="633" loading="lazy"></div></article></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
 </body>
-
 </html>
