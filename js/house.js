@@ -1,6 +1,7 @@
 // The house: four rooms stepping up like a terrace, a garden in front, and everything in them.
 import * as THREE from 'three';
 import { makeBoom } from './boom.js';
+import { makeAttic } from './attic.js';
 import { makeBalloons, makeItems, POOL } from './physics.js';
 import { Mold, rbox, drum, lathe, ball, ring, stick, pipe, cut, poly, word, mold, melt, carve, egg, tube, sm } from './shapes.js';
 const { PI, sin, cos, abs, max, min } = Math;
@@ -37,7 +38,7 @@ export function build(J, small) {
   // ---- each room is a block of layered agar with a printed floor. blocks reach deep under the table, so they can rise and sink
   const blocks = {}, walls = [], still = (m, x, z) => { const g = m.done(), o = J.hook(new THREE.Mesh(g, J.jellyM)); o.position.set(x, 0, z); o.frustumCulled = false; o.layers.set(0); Object.assign(o.userData, { still: 1, h: 100, sq: 0, bx: 0, bz: 0, tw: 0, ph: 0, wave: new THREE.Vector4(0, 0, 0, 0), tint: new THREE.Vector4(0, 0, 0, 0), lit: 0 }); J.scene.add(o); return o; };
   const plate = (w, d, kind, ox = 0, oz = 0) => { const g = new THREE.PlaneGeometry(w, d).rotateX(-PI / 2).translate(ox + w / 2, .004, oz + d / 2), P = g.attributes.position, a = []; for (let i = 0; i < P.count; i++) a.push(P.getX(i), P.getZ(i), kind, 0); g.setAttribute('pat', new THREE.Float32BufferAttribute(a, 4)); const m = new THREE.Mesh(g, J.groundM); m.frustumCulled = false; J.ground.add(m); return m; };
-  plate(180, 180, 0, -90, -90).position.y = -1.024;
+  plate(1400, 1400, 0, -700, -700).position.y = -1.024;
   for (const [n, k, w, d, hex, o] of [['living', 1, 6, 6, C.rasp], ['studio', 2, 6, 6, C.blue], ['kitchen', 3, 6, 6, C.lime], ['music', 4, 6, 6, C.grape], ['garden', 5, 12, 3.6, C.leaf], ['pool', 6, 4.2, 12, C.sky], ['bedroom', 7, 6, 6, C.mango]]) { const r = ROOM[n], m = new Mold(), h = .39; for (let i = 0; i < 13; i++) m.add(rbox(w - .02, h - .02, d - .02, .09, 3), i % 2 ? C.milk : hex, i % 2 ? { k: .25, milk: .8 } : { k: .34, milk: .035, glow: .05 }, w / 2, -h / 2 - i * h, d / 2); const f = plate(w - .14, d - .14, k, .07, .07); f.position.set(r.x, 0, r.z); blocks[n] = { ...r, w, d, level: r.y, v: 0, shell: still(m, r.x, r.z), floor: f, cx: r.x + w / 2, cz: r.z + d / 2 }; }
   // walls stand only on the sides facing away from you. holes: x, y, width, height, or a round one
   const wall = (room, side, h, hex, holes) => { const L = 6.24, r = ROOM[room], m = new Mold(), s = poly([[0, 0], [L, 0], [L, h], [0, h]]), al = side[1] === 'x', far = side[0] === '+'; const bars = []; for (const [a, b, w, q, round, door] of holes) { const p = new THREE.Path(); if (round) p.absarc(a, b, w, 0, PI * 2); else { p.moveTo(a, b); p.lineTo(a, b + q); p.lineTo(a + w, b + q); p.lineTo(a + w, b); p.closePath(); if (!door) bars.push([a + w / 2, b + q / 2, w, q]); } s.holes.push(p); }
@@ -158,5 +159,6 @@ export function build(J, small) {
   const bk = new Mold(); for (const q of [-1, 1]) { bk.add(rbox(.235, .022, .31, .010, 2), C.rasp, { k: 4, milk: .12, glow: .15 }, q * .116, 0, 0, 0, 0, q * .16); bk.add(rbox(.205, .034, .275, .012, 2), C.milk, K.milk, q * .108, .028, 0, 0, 0, q * .16); for (let i = 0; i < 4; i++) bk.add(rbox(i === 3 ? .08 : .13, .006, .014, .002, 1), i ? C.blue : C.mango, K.hard, q * .112 - (i === 3 ? .025 : 0), .050 + .002, -.080 + i * .050, 0, 0, q * .16); }
   const leafM = new Mold(); leafM.add(rbox(.195, .008, .265, .003, 1), C.milk, K.milk, .100, 0, 0); const book2 = [bk, leafM].map(m => { const o = still(m, 0, 0); o.layers.set(2); o.visible = false; o.userData.h = 1; return o; });
   const stick2 = new Mold(); stick2.add(stick([0, 0, 0], [0, 0, .56], .020, .013, 10), C.sand, { k: 4, milk: .3 }); stick2.add(ball(.026, .026, .034, 10), C.milk, K.milk, 0, 0, .57); const sg = stick2.done(), sticks = [0, 1].map(() => { const o = still({ done: () => sg }, 0, 0); o.layers.set(2); o.visible = false; o.userData.h = 1; return o; });
-  return { items, byId, me, blocks, walls, balloons, phys, boom, burst, clothes, sparks, zs, sticks, book: book2, post, love, spots: { pool: [...R('pool', 2.1, 8.42), POOL.board], living: R('living', 4.55, 4.45), studio: R('studio', 2.75, 4.75), kitchen: R('kitchen', .62, 5.1), music: R('music', 4.35, 4.5), bedroom: R('bedroom', 5.05, 4.9), garden: [5.42, -.5, 8.05] } };
+  const attic = makeAttic(J, still, plate, bear, C, K);
+  return { attic, items, byId, me, blocks, walls, balloons, phys, boom, burst, clothes, sparks, zs, sticks, book: book2, post, love, spots: { pool: [...R('pool', 2.1, 8.42), POOL.board], living: R('living', 4.55, 4.45), studio: R('studio', 2.75, 4.75), kitchen: R('kitchen', .62, 5.1), music: R('music', 4.35, 4.5), bedroom: R('bedroom', 5.05, 4.9), garden: [5.42, -.5, 8.05] } };
 }

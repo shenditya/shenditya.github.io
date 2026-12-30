@@ -25,9 +25,9 @@ export function stick(a, b, r0, r1 = r0, seg = 14) { // capsule from point to po
 export const pipe = (pts, r, seg = 26) => { const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p))), g = new THREE.TubeGeometry(c, seg, r, 10), a = pts[0], b = pts[pts.length - 1]; return [g, ball(r, r, r, 10).translate(...a), ball(r, r, r, 10).translate(...b)]; };
 export function cut(shape, depth, bevel = .05, seg = 3) { return new THREE.ExtrudeGeometry(shape, { depth: max(.001, depth - bevel * 2), bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelOffset: -bevel, bevelSegments: seg, curveSegments: 10 }).translate(0, 0, bevel); }
 export const poly = pts => { const s = new THREE.Shape(); pts.forEach((p, i) => i ? s.lineTo(...p) : s.moveTo(...p)); s.closePath(); return s; };
-export function word(t, size, depth, bevel = .03) { // raised letters, starting at x 0, standing on y 0
+export function word(t, size, depth, bevel = .03, seg = 4) { // raised letters, starting at x 0, standing on y 0
   const out = []; let x = 0; for (const c of t) { const g = GL[c]; if (!g) { x += size * .3; continue; } const p = new THREE.ShapePath(), k = size; for (const q of g.p) { if (q[0] === 'M') p.moveTo(q[1] * k, q[2] * k); else if (q[0] === 'L') p.lineTo(q[1] * k, q[2] * k); else if (q[0] === 'Q') p.quadraticCurveTo(q[1] * k, q[2] * k, q[3] * k, q[4] * k); else p.bezierCurveTo(q[1] * k, q[2] * k, q[3] * k, q[4] * k, q[5] * k, q[6] * k); }
-    for (const s of p.toShapes()) out.push(cut(s, depth, bevel, 4).translate(x, 0, 0)); x += g.w * k; } out.width = x; return out;
+    for (const s of p.toShapes()) out.push(cut(s, depth, bevel, seg).translate(x, 0, 0)); x += g.w * k; } out.width = x; return out;
 }
 
 // ---- melted shapes, from distance functions

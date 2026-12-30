@@ -22,6 +22,11 @@ export const play = (id, at = 0, o = {}) => { if (!on || !wake()) return; const 
     case 'buzz': for (let i = 0; i < 9; i++) { tone('sawtooth', 104 + i * 9, 98 + i * 9, .045, .06 + Math.random() * .05, t + i * .10); hiss('bandpass', 2600 + i * 160, 4, .08, .04, t + i * .10 + .02); } break;
     case 'powerdown': tone('sawtooth', 190, 28, .11, 1.1, t, .9); tone('sine', 120, 30, .30, 1.2, t, 1.0); break;
     case 'powerup': tone('sine', 60, 240, .22, .7, t, .5); tone('triangle', 120, 480, .07, .6, t + .05, .5); break;
+    case 'strain': { const f = o.f || 180; tone('sine', f * .8, f * 1.25, .16, .20, t, .16); hiss('bandpass', f * 6, 7, .05, .10, t, .03); break; }
+    case 'snap': hiss('highpass', 1800, .6, .40, .10, t); tone('sine', 620, 70, .36, .34, t, .22); tone('sine', 240, 420, .16, .5, t + .10, .3); break;
+    case 'thud': tone('sine', 110, 44, .30, .22, t); hiss('lowpass', 420, .7, .16, .12, t); break;
+    case 'close': tone('sine', 150, 260, .12, .5, t, .45); hiss('bandpass', 700, 1.2, .10, .5, t, .12); break;
+    case 'secret': [523, 659, 784, 1047].forEach((f, i) => tone('triangle', f, f, .10, .35, t + i * .08)); break;
     case 'page': hiss('bandpass', 3000, .7, .12, .20, t, .05); break;
     case 'sizzle': hiss('highpass', 5200, .5, .16, .9, t, .08); break; case 'pop': tone('sine', 420, 900, .4, .09, t, .05); break; case 'click': tone('sine', 900, 500, .25, .05, t); break; case 'land': tone('sine', 120, 62, .16, .10, t); break;
     default: { const f = (o.f || 200) * (.94 + Math.random() * .12); tone('sine', f, f * 1.75, .34, .10, t, .07); tone('sine', f * 1.55, f * .85, .22, .22, t + .06, .18); } // a wobble
